@@ -20,20 +20,14 @@ def coerce_to_string_io(func: Callable[..., Any]) -> Callable[..., Any]:
         if not file_path_or_obj:
             return None
         if isinstance(file_path_or_obj, (str, os.PathLike)):
-            with open(os.fspath(file_path_or_obj), encoding="utf-8") as f:
+            with open(file_path_or_obj, encoding="utf-8") as f:
                 return func(f, *args, **kwargs)
         elif isinstance(file_path_or_obj, io.TextIOBase):
             return func(file_path_or_obj, *args, **kwargs)
-        elif hasattr(file_path_or_obj, "read"):
-            raise TypeError(
-                f"Invalid argument passed to {func.__name__}, "
-                f"file-like object must be opened in text mode, "
-                f"got {type(file_path_or_obj)}"
-            )
         else:
             raise TypeError(
-                f"Invalid argument passed to {func.__name__}, "
-                f"argument has the type {type(file_path_or_obj)}"
+                f"{func.__name__} expects a path or a file opened in text mode, "
+                f"got {type(file_path_or_obj)}"
             )
 
     return wrapper
@@ -49,20 +43,16 @@ def coerce_to_bytes_io(func: Callable[..., Any]) -> Callable[..., Any]:
         if not file_path_or_obj:
             return None
         if isinstance(file_path_or_obj, (str, os.PathLike)):
-            with open(os.fspath(file_path_or_obj), "rb") as f:
+            with open(file_path_or_obj, "rb") as f:
                 return func(f, *args, **kwargs)
-        elif isinstance(file_path_or_obj, io.TextIOBase):
-            raise TypeError(
-                f"Invalid argument passed to {func.__name__}, "
-                f"file-like object must be opened in binary mode, "
-                f"got {type(file_path_or_obj)}"
-            )
-        elif hasattr(file_path_or_obj, "read"):
+        elif hasattr(file_path_or_obj, "read") and not isinstance(
+            file_path_or_obj, io.TextIOBase
+        ):
             return func(file_path_or_obj, *args, **kwargs)
         else:
             raise TypeError(
-                f"Invalid argument passed to {func.__name__}, "
-                f"argument has the type {type(file_path_or_obj)}"
+                f"{func.__name__} expects a path or a file opened in binary mode, "
+                f"got {type(file_path_or_obj)}"
             )
 
     return wrapper

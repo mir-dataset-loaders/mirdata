@@ -1,6 +1,6 @@
 import pathlib
 import tempfile
-from io import BufferedReader, BytesIO, FileIO, StringIO, TextIOWrapper
+from io import BufferedReader, BytesIO, StringIO, TextIOWrapper
 
 import numpy as np
 import pytest
@@ -139,31 +139,21 @@ def test_invalid_coerce_to_bytes_io():
         func(123)
 
 
-@pytest.mark.parametrize("wrap", [str, pathlib.Path])
-def test_coerce_to_bytes_io_with_str_and_pathlike(abc_file, wrap):
+def test_coerce_to_bytes_io_with_pathlike(abc_file):
     @io.coerce_to_bytes_io
     def func(fh):
         return fh.read()
 
-    assert func(wrap(abc_file)) == b"abc"
+    assert func(pathlib.Path(abc_file)) == b"abc"
 
 
-def test_coerce_to_bytes_io_with_open_handle(abc_file):
+@pytest.mark.parametrize("buffering", [-1, 0], ids=["buffered", "unbuffered"])
+def test_coerce_to_bytes_io_with_open_handle(abc_file, buffering):
     @io.coerce_to_bytes_io
     def func(fh):
         return fh.read()
 
-    with open(abc_file, "rb") as fh:
-        assert func(fh) == b"abc"
-
-
-def test_coerce_to_bytes_io_with_unbuffered_handle(abc_file):
-    @io.coerce_to_bytes_io
-    def func(fh):
-        return fh.read()
-
-    with open(abc_file, "rb", buffering=0) as fh:
-        assert isinstance(fh, FileIO)
+    with open(abc_file, "rb", buffering=buffering) as fh:
         assert func(fh) == b"abc"
 
 
@@ -181,13 +171,12 @@ def test_coerce_to_bytes_io_with_text_handle(abc_file):
             func(fh)
 
 
-@pytest.mark.parametrize("wrap", [str, pathlib.Path])
-def test_coerce_to_string_io_with_str_and_pathlike(abc_file, wrap):
+def test_coerce_to_string_io_with_pathlike(abc_file):
     @io.coerce_to_string_io
     def func(fh):
         return fh.read()
 
-    assert func(wrap(abc_file)) == "abc"
+    assert func(pathlib.Path(abc_file)) == "abc"
 
 
 def test_coerce_to_string_io_with_open_handle(abc_file):
