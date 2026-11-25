@@ -55,8 +55,8 @@ INDEXES = {
     "test": "sample",
     "1.0": core.Index(
         filename="four_way_tabla_index_1.0.json",
-        url="https://zenodo.org/records/14007743/files/four_way_tabla_index_1.0.json?download=1",
-        checksum="151ba1c2e69b65975b386b2bbccd791c",
+        url="https://zenodo.org/records/24325468/files/four_way_tabla_index_1.0.json?download=1",
+        checksum="682b8e7e916c48f81d58c5c7f6e0608c",
     ),
     "sample": core.Index(filename="four_way_tabla_index_1.0_sample.json"),
 }

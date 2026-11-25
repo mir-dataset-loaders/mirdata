@@ -54,8 +54,8 @@ INDEXES = {
     "test": "sample",
     "+": core.Index(
         filename="giantsteps_key_index_+.json",
-        url="https://zenodo.org/records/13993357/files/giantsteps_key_index_+.json?download=1",
-        checksum="abce33ea617809a0d534299b00412024",
+        url="https://zenodo.org/records/24325468/files/giantsteps_key_index_+.json?download=1",
+        checksum="9e7f7f5087a23f1f71adf259fe241866",
     ),
     "sample": core.Index(filename="giantsteps_key_index_+_sample.json"),
 }

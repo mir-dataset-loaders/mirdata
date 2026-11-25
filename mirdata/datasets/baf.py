@@ -148,8 +148,8 @@ INDEXES = {
     "test": "sample",
     "1.0": core.Index(
         filename="baf_index_1.0.json",
-        url="https://zenodo.org/records/13993303/files/baf_index_1.0.json?download=1",
-        checksum="6bc533ab686a7c8940873e4580d93563",
+        url="https://zenodo.org/records/24325468/files/baf_index_1.0.json?download=1",
+        checksum="cd57c0042ae95424c95e6962c4d0230a",
     ),
     "sample": core.Index(filename="baf_index_1.0_sample.json"),
 }

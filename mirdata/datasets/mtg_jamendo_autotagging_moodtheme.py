@@ -61,8 +61,8 @@ INDEXES = {
     "test": "sample",
     "1.0": core.Index(
         filename="mtg_jamendo_autotagging_moodtheme_index_1.0.json",
-        url="https://zenodo.org/records/13930488/files/mtg_jamendo_autotagging_moodtheme_index_1.0.json?download=1",
-        checksum="a6f7b654d3ebccf3388e9e93a5e58239",
+        url="https://zenodo.org/records/24325468/files/mtg_jamendo_autotagging_moodtheme_index_1.0.json?download=1",
+        checksum="d4e74f2d2d0e41b785f9aa1547caa6fb",
     ),
     "sample": core.Index(
         filename="mtg_jamendo_autotagging_moodtheme_index_1.0_sample.json"

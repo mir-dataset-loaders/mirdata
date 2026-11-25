@@ -78,8 +78,8 @@ INDEXES = {
     "test": "sample",
     "1.1": core.Index(
         filename="compmusic_carnatic_varnam_index_1.1.json",
-        url="https://zenodo.org/records/14024560/files/compmusic_carnatic_varnam_index_1.1.json?download=1",
-        checksum="7b6639164f0204f0c62deb1cd9dd1435",
+        url="https://zenodo.org/records/24325468/files/compmusic_carnatic_varnam_index_1.1.json?download=1",
+        checksum="29d874627baae3b65aca597d7c21fe47",
     ),
     "sample": core.Index(filename="compmusic_carnatic_varnam_index_1.1_sample.json"),
 }
