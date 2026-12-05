@@ -23,16 +23,6 @@ jobs:
             matrix:
                 include:
                     - os: ubuntu-latest
-                      python-version: "3.9"
-                      envfile: ".github/environment-ci.yml"
-                      channel-priority: "strict"
-
-                    - os: ubuntu-latest
-                      python-version: "3.10"
-                      channel-priority: "strict"
-                      envfile: ".github/environment-ci.yml"
-
-                    - os: ubuntu-latest
                       python-version: "3.11"
                       channel-priority: "strict"
                       envfile: ".github/environment-ci.yml"
@@ -42,8 +32,13 @@ jobs:
                       channel-priority: "strict"
                       envfile: ".github/environment-ci.yml"
 
-                    - os: macos-latest
-                      python-version: "3.10"
+                    - os: ubuntu-latest
+                      python-version: "3.13"
+                      channel-priority: "strict"
+                      envfile: ".github/environment-ci.yml"
+
+                    - os: ubuntu-latest
+                      python-version: "3.14"
                       channel-priority: "strict"
                       envfile: ".github/environment-ci.yml"
 
@@ -54,6 +49,16 @@ jobs:
 
                     - os: macos-latest
                       python-version: "3.12"
+                      channel-priority: "strict"
+                      envfile: ".github/environment-ci.yml"
+
+                    - os: macos-latest
+                      python-version: "3.13"
+                      channel-priority: "strict"
+                      envfile: ".github/environment-ci.yml"
+
+                    - os: macos-latest
+                      python-version: "3.14"
                       channel-priority: "strict"
                       envfile: ".github/environment-ci.yml"
 
