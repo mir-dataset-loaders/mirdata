@@ -1,7 +1,9 @@
 from logging import fatal
+import io
 import os
 from pathlib import Path
 import shutil
+import tarfile
 import zipfile
 
 from mirdata import download_utils, core
@@ -461,6 +463,22 @@ def test_untar():
     expected_file_location = os.path.join("tests", "resources", "file", "file.txt")
     assert os.path.exists(expected_file_location)
     os.remove(expected_file_location)
+
+
+@pytest.mark.skipif(
+    not hasattr(tarfile, "data_filter"), reason="needs Python >= 3.11.4"
+)
+def test_untar_rejects_paths_outside_folder(tmp_path):
+    tar_path = tmp_path / "data" / "bad.tar"
+    tar_path.parent.mkdir()
+    with tarfile.open(tar_path, "w") as tfile:
+        info = tarfile.TarInfo("../escaped.txt")
+        info.size = 2
+        tfile.addfile(info, io.BytesIO(b"hi"))
+
+    with pytest.raises(tarfile.OutsideDestinationError):
+        download_utils.untar(str(tar_path), cleanup=False)
+    assert not (tmp_path / "escaped.txt").exists()
 
 
 def test_download_zip_file(mocker, mock_download_from_remote, mock_unzip):
