@@ -481,6 +481,28 @@ def test_untar_rejects_paths_outside_folder(tmp_path):
     assert not (tmp_path / "escaped.txt").exists()
 
 
+@pytest.mark.skipif(
+    not hasattr(tarfile, "data_filter"), reason="needs Python >= 3.11.4"
+)
+def test_untar_without_filter_argument(tmp_path, monkeypatch):
+    # Mimic Python 3.11.0-3.11.3: no tarfile.data_filter, and extractall
+    # does not accept a filter argument
+    extractall = tarfile.TarFile.extractall
+
+    def old_extractall(self, path=".", members=None, *, numeric_owner=False):
+        return extractall(
+            self, path, members, numeric_owner=numeric_owner, filter="fully_trusted"
+        )
+
+    monkeypatch.delattr(tarfile, "data_filter")
+    monkeypatch.setattr(tarfile.TarFile, "extractall", old_extractall)
+
+    tar_path = tmp_path / "file.tar.gz"
+    shutil.copy("tests/resources/file.tar.gz", tar_path)
+    download_utils.untar(str(tar_path), cleanup=False)
+    assert (tmp_path / "file" / "file.txt").exists()
+
+
 def test_download_zip_file(mocker, mock_download_from_remote, mock_unzip):
     mock_download_from_remote.return_value = "foo"
     download_utils.download_zip_file("a", "b", False, False, False)
