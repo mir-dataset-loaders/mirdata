@@ -33,7 +33,6 @@
 
 """
 
-import csv
 import json
 from typing import Any, BinaryIO, Dict, Optional, TextIO, Tuple
 
@@ -189,8 +188,7 @@ def load_key(fhandle: TextIO) -> str:
     Returns:
         str: musical key data
     """
-    reader = csv.reader(fhandle)
-    key = next(reader)[0]
+    key = fhandle.readline().rstrip("\r\n")
 
     return key.replace("\t", " ")
 
