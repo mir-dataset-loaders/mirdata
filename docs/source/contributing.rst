@@ -121,6 +121,8 @@ Indexes do not contain tags, annotations, or descriptors. The necessary steps ar
 
 The function ``make_<datasetname>_index.py`` should automate the generation of an index by computing the MD5 checksums for given files in a dataset located at data_path. 
 Users can adapt this function to create an index for their dataset by adding their file paths and using the md5 function to generate checksums for their files.
+Note that for datasets providing only features, users should compute the audio duration, sample rate, and number of channels (if available) from the features and store them in the index.
+An example of how to compute it can be found in `compute_duration_from_features.py <https://github.com/mir-dataset-loaders/mirdata/tree/master/scripts/compute_duration_from_features.py>`_.
 
 .. _index example:
 
@@ -228,13 +230,14 @@ or annotations related to the track id. File paths are relative to the top level
                         }
                         
                     },
-                }
-            "metadata": {
-                    "metadata_file": [
-                        "metadata/metadata_file.csv",
-                        "7a41b280c7b74e2ddac5184708f9525b"
-                    ]
-            }
+                },
+                "metadata": {
+                        "metadata_file": [
+                            "metadata/metadata_file.csv",
+                            "7a41b280c7b74e2ddac5184708f9525b"
+                        ]
+                },
+                "dataset_size_bytes": 2148737426
             }
 
 
@@ -334,7 +337,8 @@ Multitracks
                         "metadata/metadata_file.csv",
                         "7a41b280c7b74e2ddac5184708f9525b"
                         ]
-                }
+                },
+                "dataset_size_bytes": 2148737426
             }
 
         .. note:: In this examples, we group ``audio_voice1`` and ``audio_voice2`` in a single Track because the annotation 
