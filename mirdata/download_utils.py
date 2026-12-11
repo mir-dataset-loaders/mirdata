@@ -409,7 +409,13 @@ def untar(tar_path, cleanup):
 
     """
     tfile = tarfile.open(tar_path, "r")
-    tfile.extractall(os.path.dirname(tar_path))
+    if hasattr(tarfile, "data_filter"):
+        # Reject entries that would land outside the target folder. This is the
+        # default from Python 3.14, so every supported version behaves the same.
+        tfile.extractall(os.path.dirname(tar_path), filter="data")
+    else:
+        # Python 3.11.0-3.11.3 predate the filter argument
+        tfile.extractall(os.path.dirname(tar_path))
     tfile.close()
     if cleanup:
         os.remove(tar_path)
