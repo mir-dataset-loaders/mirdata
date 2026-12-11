@@ -121,8 +121,6 @@ Indexes do not contain tags, annotations, or descriptors. The necessary steps ar
 
 The function ``make_<datasetname>_index.py`` should automate the generation of an index by computing the MD5 checksums for given files in a dataset located at data_path. 
 Users can adapt this function to create an index for their dataset by adding their file paths and using the md5 function to generate checksums for their files.
-Note that for datasets providing only features, users should compute the audio duration, sample rate, and number of channels (if available) from the features and store them in the index.
-An example of how to compute it can be found in `compute_duration_from_features.py <https://github.com/mir-dataset-loaders/mirdata/tree/master/scripts/compute_duration_from_features.py>`_.
 
 .. _index example:
 
@@ -355,6 +353,31 @@ Multitracks
         audio key in that entry's ``audio_features`` dictionary. The ``tracks`` list
         contains track IDs, not audio paths, so it does not itself need audio features.
 
+Feature-only datasets
+^^^^^^^^^^^^^^^^^^^^^
+
+Note that for datasets providing only features, users should still compute the audio duration, sample rate, and number of channels (if available) from the features and store them in the index.
+.. admonition:: Getting audio features
+
+    .. toggle::
+
+
+        .. literalinclude:: ../../contributing_examples/compute_duration_from_features.py
+            :language: python
+        
+
+        Example usage inside your make_index.py loop:
+
+        .. code-block::
+
+        for file_path in sorted(glob.glob(features_dir)):
+            file_id = Path(file_path).stem
+            tracks[file_id] = {
+                "data": (os.path.join(*file_path.split("/")[-2:]), md5(file_path)),
+                "audio_features": {
+                    "data": compute_duration_from_features(file_path),
+                },
+            }        
 
 .. _create_module:
 

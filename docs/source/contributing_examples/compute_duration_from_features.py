@@ -19,14 +19,3 @@ def compute_duration_from_features(file_path):
     }
 
 
-# Example usage inside your make_index.py loop:
-#
-# for file_path in sorted(glob.glob(features_dir)):
-#     file_id = Path(file_path).stem
-#     tracks[file_id] = {
-#         "data": (os.path.join(*file_path.split("/")[-2:]), md5(file_path)),
-#         "audio_features": {
-#             "data": compute_duration_from_features(file_path),
-#         },
-#     }
-
