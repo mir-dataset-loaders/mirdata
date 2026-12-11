@@ -357,27 +357,27 @@ Feature-only datasets
 ^^^^^^^^^^^^^^^^^^^^^
 
 Note that for datasets providing only features, users should still compute the audio duration, sample rate, and number of channels (if available) from the features and store them in the index.
-.. admonition:: Getting audio features
+
+.. admonition:: Computing Duration from Features
 
     .. toggle::
 
-
-        .. literalinclude:: ../../contributing_examples/compute_duration_from_features.py
+        .. literalinclude:: contributing_examples/compute_duration_from_features.py
             :language: python
         
 
         Example usage inside your make_index.py loop:
 
-        .. code-block::
+            .. code-block:: javascript
 
-        for file_path in sorted(glob.glob(features_dir)):
-            file_id = Path(file_path).stem
-            tracks[file_id] = {
-                "data": (os.path.join(*file_path.split("/")[-2:]), md5(file_path)),
-                "audio_features": {
-                    "data": compute_duration_from_features(file_path),
-                },
-            }        
+                for file_path in sorted(glob.glob(features_dir)):
+                    file_id = Path(file_path).stem
+                    tracks[file_id] = {
+                        "data": (os.path.join(*file_path.split("/")[-2:]), md5(file_path)),
+                        "audio_features": {
+                            "data": compute_duration_from_features(file_path),
+                        },
+                    }        
 
 .. _create_module:
 
