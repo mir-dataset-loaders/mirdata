@@ -353,14 +353,70 @@ Multitracks
         audio key in that entry's ``audio_features`` dictionary. The ``tracks`` list
         contains track IDs, not audio paths, so it does not itself need audio features.
 
-Feature-only datasets
+Feature-only
 ^^^^^^^^^^^^^^^^^^^^^
 
 Note that for datasets providing only features, users should still compute the audio duration, sample rate, and number of channels (if available) from the features and store them in the index.
 
-.. admonition:: Computing Duration from Features
+.. admonition:: Index Examples - Feature-only Dataset
 
     .. toggle::
+
+                        If the dataset provides only pre-extracted feature files (for example, ``acousticbrainz_genre``) with the structure:
+
+            .. code-block:: text
+
+                > acousticbrainz_genre/
+                    > acousticbrainz-mediaeval-train/
+                        > 00/
+                            00000baf-9215-483a-8900-93756eaf1cfc.json
+                            0000167c-95f5-48eb-b15f-04790e09a765.json
+                        > f9/
+                            f9a0b2b2-fffa-4ff1-8cd2-e77258e1fb73.json
+                    > acousticbrainz-mediaeval-validation/
+                        ...
+
+        A possible index file for this dataset would be:
+
+            .. code-block:: javascript
+
+                {
+                    "version": "1.0",
+                    "metadata": null,
+                    "tracks": {
+                        "allmusic#train#00000baf-...#pop/rock#pop/rock---heavy metal#...": {
+                            "data": [
+                                "acousticbrainz-mediaeval-train/00/00000baf-9215-483a-8900-93756eaf1cfc.json",
+                                "68ed6f28c287c3dcdb3d27f958ad6ce3"
+                            ],
+                            "audio_features": {
+                                "data": {
+                                    "duration_seconds": ...,
+                                    "sample_rate": ...,
+                                    "num_channels": null
+                                }
+                            }
+                        },
+                        "allmusic#train#f9a0b2b2-...": {
+                            "data": [
+                                "acousticbrainz-mediaeval-train/f9/f9a0b2b2-fffa-4ff1-8cd2-e77258e1fb73.json",
+                                "<md5>"
+                            ],
+                            "audio_features": {
+                                "data": {
+                                    "duration_seconds": 199.507,
+                                    "sample_rate": 44100,
+                                    "num_channels": null
+                                }
+                            }
+                        }
+                        
+                    },
+                    "dataset_size_bytes": 2148737426
+                }
+
+        A helper function for fetching the relevant audio features from this dataset is included below. Since each feature-only dataset may package its data differently, this helper may require adaptation for your dataset.
+
 
         .. literalinclude:: contributing_examples/compute_duration_from_features.py
             :language: python
