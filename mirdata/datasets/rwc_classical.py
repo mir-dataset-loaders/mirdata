@@ -74,8 +74,8 @@ INDEXES = {
     "test": "sample",
     "1.0": core.Index(
         filename="rwc_classical_index_1.0.json",
-        url="https://zenodo.org/records/14024314/files/rwc_classical_index_1.0.json?download=1",
-        checksum="a4b02a67c3879135a730c0c0b2598daf",
+        url="https://zenodo.org/records/24325468/files/rwc_classical_index_1.0.json?download=1",
+        checksum="b67d6f3260d7077c8d6dd5bccc6408fb",
     ),
     "sample": core.Index(filename="rwc_classical_index_1.0_sample.json"),
 }

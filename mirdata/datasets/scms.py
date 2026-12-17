@@ -48,8 +48,8 @@ INDEXES = {
     "test": "sample",
     "1.0": core.Index(
         filename="scms_index_1.0.json",
-        url="https://zenodo.org/records/23503388/files/scms_index_1.0.json?download=1",
-        checksum="243616c33409428f4a7ac8c8fef89062",
+        url="https://zenodo.org/records/24325468/files/scms_index_1.0.json?download=1",
+        checksum="4e2e5367d5568668c23b090bc15caf37",
     ),
     "sample": core.Index(filename="scms_index_1.0_sample.json"),
 }

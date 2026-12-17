@@ -94,8 +94,8 @@ INDEXES = {
     "test": "sample",
     "1.0": core.Index(
         filename="cante100_index_1.0.json",
-        url="https://zenodo.org/records/14007951/files/cante100_index_1.0.json?download=1",
-        checksum="0da98091223c1349ae2d60c5c0aabeed",
+        url="https://zenodo.org/records/24325468/files/cante100_index_1.0.json?download=1",
+        checksum="c83f81dca581395acb5a1e2ddb8de699",
     ),
     "sample": core.Index(filename="cante100_index_1.0_sample.json"),
 }

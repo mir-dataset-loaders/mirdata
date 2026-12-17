@@ -140,14 +140,14 @@ INDEXES = {
     "test": "sample",
     "1.0": core.Index(
         filename="fma_keys_index_1.0.json",
-        url="https://zenodo.org/records/16757314/files/fma_keys_index_1.0.json?download=1",
-        checksum="6c905f1c0d1caef11643b67cfe80ddf4",
+        url="https://zenodo.org/records/24325468/files/fma_keys_index_1.0.json?download=1",
+        checksum="a52eeaa7ba6233ae51c70771e388115d",
         partial_download=AUDIO_REMOTES + ["metadata"],
     ),
     "2.0": core.Index(
         filename="fmakv2_index_1.0.json",
-        url="https://zenodo.org/records/17182864/files/fmakv2_index_1.0.json?download=1",
-        checksum="abebede26962c58fd8b78f4b6873d192",
+        url="https://zenodo.org/records/24325468/files/fmakv2_index_1.0.json?download=1",
+        checksum="3ba77fb1f0882a509b8d120181a03753",
         partial_download=AUDIO_REMOTES + ["metadata_v2"],
     ),
     "sample": core.Index(filename="fma_keys_index_1.0_sample.json"),
