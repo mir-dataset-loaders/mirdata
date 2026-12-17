@@ -62,7 +62,7 @@ BIBTEX = """
                2018},
   pages     = {438--444},
   year      = {2018},
-  url       = {http://ismir2018.ircam.fr/doc/pdfs/248\_Paper.pdf},
+  url       = {http://ismir2018.ircam.fr/doc/pdfs/248\\_Paper.pdf},
   timestamp = {Thu, 12 Mar 2020 11:33:14 +0100},
   biburl    = {https://dblp.org/rec/conf/ismir/HumphreyDM18.bib},
   bibsource = {dblp computer science bibliography, https://dblp.org}

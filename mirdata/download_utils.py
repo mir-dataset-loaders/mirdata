@@ -408,9 +408,13 @@ def untar(tar_path, cleanup):
         cleanup (bool): If True, remove tarfile after untarring
 
     """
-    tfile = tarfile.open(tar_path, "r")
-    tfile.extractall(os.path.dirname(tar_path))
-    tfile.close()
+    # filter="data" was added in Python 3.12 (backported to 3.11.4) and
+    # became the default in 3.14.
+    # TODO: drop the hasattr check once we drop support for Python 3.11
+    extract_kwargs = {"filter": "data"} if hasattr(tarfile, "data_filter") else {}
+
+    with tarfile.open(tar_path, "r") as tfile:
+        tfile.extractall(os.path.dirname(tar_path), **extract_kwargs)
     if cleanup:
         os.remove(tar_path)
 

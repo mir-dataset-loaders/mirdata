@@ -8,7 +8,7 @@ dynamic = ["version"]
 description = "Common loaders for MIR datasets."
 readme = "README.md"
 license = {file = "LICENSE"}
-requires-python = ">=3.8"
+requires-python = ">=3.11"
 keywords = ["mir", "dataset", "loader", "music"]
 classifiers = [
     "License :: OSI Approved :: BSD License",
@@ -16,10 +16,10 @@ classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
     "Topic :: Multimedia :: Sound/Audio :: Analysis",
-    "Programming Language :: Python :: 3.8",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11"
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14"
 ]
 dependencies = [
     "Deprecated>=1.2.14",
@@ -32,7 +32,7 @@ dependencies = [
     "openpyxl>=3.0.10",
     "scipy>=1.7.3",
     "tqdm>=4.66.1",
-    "smart_open[all]>=5.0.0",
+    "smart_open[all]>=5.1.0",
 ]
 
 [tool.setuptools.package-data]

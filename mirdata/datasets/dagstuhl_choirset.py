@@ -53,7 +53,7 @@ from mirdata import download_utils, core, annotations, io
 
 BIBTEX = """
 @article{RosenzweigCWSGM20_DCS_TISMIR,
-    author    = {Sebastian Rosenzweig and Helena Cuesta and Christof Wei{\ss} and Frank Scherbaum and Emilia G{\'o}mez and Meinard M{\"u}ller},
+    author    = {Sebastian Rosenzweig and Helena Cuesta and Christof Wei{\\ss} and Frank Scherbaum and Emilia G{\'o}mez and Meinard M{\"u}ller},
     title     = {{D}agstuhl {ChoirSet}: {A} Multitrack Dataset for {MIR} Research on Choral Singing},
     journal   = {Transactions of the International Society for Music Information Retrieval ({TISMIR})},
     volume    = {3},

@@ -191,7 +191,7 @@ def load_onsets(fhandle):
 
     """
     onsets = []
-    reader = csv.reader(fhandle, delimiter="\n")
+    reader = csv.reader(fhandle)
     for line in reader:
         onsets.append(float(line[0]))
 
