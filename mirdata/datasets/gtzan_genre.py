@@ -36,8 +36,8 @@ INDEXES = {
     "test": "sample",
     "1.0": core.Index(
         filename="gtzan_genre_index_1.0.json",
-        url="https://zenodo.org/records/13993311/files/gtzan_genre_index_1.0.json?download=1",
-        checksum="533ca050855f22acf2feb283d9957fe3",
+        url="https://zenodo.org/records/24325468/files/gtzan_genre_index_1.0.json?download=1",
+        checksum="f4043e0f257c3fcca63249cfff493cd5",
         partial_download=["tempo_beat_annotations"],
     ),
     "mini": core.Index(

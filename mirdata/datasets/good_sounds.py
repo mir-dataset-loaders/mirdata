@@ -52,8 +52,8 @@ INDEXES = {
     "test": "sample",
     "1.0": core.Index(
         filename="good_sounds_index_1.0.json",
-        url="https://zenodo.org/records/13916510/files/good_sounds_index_1.0.json?download=1",
-        checksum="9cda4e4ab46effbdfcc2be744d593d06",
+        url="https://zenodo.org/records/24325468/files/good_sounds_index_1.0.json?download=1",
+        checksum="33d71ee78bbe6d573c1fc991b3e56ac3",
     ),
     "sample": core.Index(filename="good_sounds_index_1.0_sample.json"),
 }
