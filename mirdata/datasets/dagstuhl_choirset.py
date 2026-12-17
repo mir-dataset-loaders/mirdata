@@ -88,7 +88,7 @@ REMOTES = {
 }
 
 LICENSE_INFO = """
-Creative Commons Attribution 4.0 International
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
 """
 
 
