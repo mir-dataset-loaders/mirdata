@@ -110,7 +110,8 @@ The steps to add a new dataset loader to Mirdata are:
 
 Mirdata's structure relies on `indexes`. Indexes are dictionaries contain information about the structure of the
 dataset which is necessary for the loading and validating functionalities of Mirdata. In particular, indexes contain
-information about the files included in the dataset, their location and checksums. Indexes do not contain tags, annotations, or descriptors. The necessary steps are:
+information about the files included in the dataset, their location and checksums. They also contain audio features per audio file, and total dataset size for automatic population of the `mirdata Gallery`.
+Indexes do not contain tags, annotations, or descriptors. The necessary steps are:
 
 1. To create an index, first create a script in ``scripts/``, as ``make_dataset_index.py``, which generates an index file.
 2. Then run the script on the dataset and save the index in ``mirdata/datasets/indexes/`` as ``dataset_index_<version>.json``.
@@ -186,7 +187,13 @@ or annotations related to the track id. File paths are relative to the top level
                         "annotation": [
                             "annotations/track1.csv",  // the relative path for track1's annotation
                             "2cf33591c3b28b382668952e236cccd5"  // track1.csv's md5 checksum
-                        ]
+                        ],
+                        "audio_features": {
+                            "audio": { 
+                            "duration_seconds": 777.485, //duration in seconds
+                            "sample_rate": 44100, //sample rate
+                            "num_channels": 1   // number of channels
+                        }
                     },
                     "track2": {
                         "audio": [
@@ -196,7 +203,13 @@ or annotations related to the track id. File paths are relative to the top level
                         "annotation": [
                             "annotations/Track2.csv",
                             "e1964798cfe86e914af895f8d0291812"
-                        ]
+                        ],
+                        "audio_features": {
+                            "audio": {
+                            "duration_seconds": 777.485,
+                            "sample_rate": 44100,
+                            "num_channels": 1
+                        }
                     },
                     "track3": {
                         "audio": [
@@ -206,15 +219,23 @@ or annotations related to the track id. File paths are relative to the top level
                         "annotation": [
                             "annotations/track3.csv",
                             "06cb006cc7b61de6be6361ff904654b3"
-                        ]
+                        ],
+                        "audio_features": {
+                            "audio": {
+                            "duration_seconds": 777.485,
+                            "sample_rate": 44100,
+                            "num_channels": 1
+                        }
+                        
                     },
-                }
-            "metadata": {
-                    "metadata_file": [
-                        "metadata/metadata_file.csv",
-                        "7a41b280c7b74e2ddac5184708f9525b"
-                    ]
-            }
+                },
+                "metadata": {
+                        "metadata_file": [
+                            "metadata/metadata_file.csv",
+                            "7a41b280c7b74e2ddac5184708f9525b"
+                        ]
+                },
+                "dataset_size_bytes": 2148737426
             }
 
 
@@ -267,10 +288,29 @@ Multitracks
                     "multitrack1-voice": {
                         "audio_voice1": ('audio/multitrack1-voice1.wav', checksum),
                         "audio_voice2": ('audio/multitrack1-voice1.wav', checksum),
-                        "voice-f0": ('annotations/multitrack1-voice-f0.csv', checksum)
+                        "voice-f0": ('annotations/multitrack1-voice-f0.csv', checksum),
+                        "audio_features": {
+                            "audio_voice1": {
+                                "duration_seconds": 123.456,
+                                "sample_rate": 44100,
+                                "num_channels": 1
+                            },
+                            "audio_voice2": {
+                                "duration_seconds": 123.456,
+                                "sample_rate": 44100,
+                                "num_channels": 1
+                            }
+                        }
                     }
                     "multitrack1-accompaniment": {
-                        "audio_accompaniment": ('audio/multitrack1-accompaniment.wav', checksum)
+                        "audio_accompaniment": ('audio/multitrack1-accompaniment.wav', checksum),
+                        "audio_features": {
+                            "audio_accompaniment": {
+                                "duration_seconds": 123.456,
+                                "sample_rate": 44100,
+                                "num_channels": 2
+                            }
+                        }
                     }
                     "multitrack2-voice" : {...}
                     ...
@@ -278,8 +318,15 @@ Multitracks
                 "multitracks": {
                     "multitrack1": {
                         "tracks": ['multitrack1-voice', 'multitrack1-accompaniment'],
-                        "audio": ('audio/multitrack1-mix.wav', checksum)
-                        "f0": ('annotations/multitrack1-f0.csv', checksum)
+                        "audio": ('audio/multitrack1-mix.wav', checksum),
+                        "f0": ('annotations/multitrack1-f0.csv', checksum),
+                        "audio_features": {
+                            "audio": {
+                                "duration_seconds": 123.456,
+                                "sample_rate": 44100,
+                                "num_channels": 2
+                            }
+                        }
                     }
                     "multitrack2": ...
                 },
@@ -288,7 +335,8 @@ Multitracks
                         "metadata/metadata_file.csv",
                         "7a41b280c7b74e2ddac5184708f9525b"
                         ]
-                }
+                },
+                "dataset_size_bytes": 2148737426
             }
 
         .. note:: In this examples, we group ``audio_voice1`` and ``audio_voice2`` in a single Track because the annotation 
@@ -297,6 +345,95 @@ Multitracks
             additional track ``multitrack1-mix.wav`` which may be the master track, the final mix, 
             the recording of ``multitrack1`` with another microphone.
 
+        To add audio features, use the ``audio_features(file_path)`` function from
+        ``contributing_examples/make_example_index.py`` for each audio file in the index.
+        This includes audio files listed on individual tracks (for example,
+        ``audio_voice1`` and ``audio_voice2``) and audio files listed on a multitrack
+        entry (for example, its ``audio`` mix). Store each result under the matching
+        audio key in that entry's ``audio_features`` dictionary. The ``tracks`` list
+        contains track IDs, not audio paths, so it does not itself need audio features.
+
+Feature-only
+^^^^^^^^^^^^^^^^^^^^^
+
+Note that for datasets providing only features, users should still compute the audio duration, sample rate, and number of channels (if available) from the features and store them in the index.
+
+.. admonition:: Index Examples - Feature-only Dataset
+
+    .. toggle::
+
+                        If the dataset provides only pre-extracted feature files (for example, ``acousticbrainz_genre``) with the structure:
+
+            .. code-block:: text
+
+                > acousticbrainz_genre/
+                    > acousticbrainz-mediaeval-train/
+                        > 00/
+                            00000baf-9215-483a-8900-93756eaf1cfc.json
+                            0000167c-95f5-48eb-b15f-04790e09a765.json
+                        > f9/
+                            f9a0b2b2-fffa-4ff1-8cd2-e77258e1fb73.json
+                    > acousticbrainz-mediaeval-validation/
+                        ...
+
+        A possible index file for this dataset would be:
+
+            .. code-block:: javascript
+
+                {
+                    "version": "1.0",
+                    "metadata": null,
+                    "tracks": {
+                        "allmusic#train#00000baf-...#pop/rock#pop/rock---heavy metal#...": {
+                            "data": [
+                                "acousticbrainz-mediaeval-train/00/00000baf-9215-483a-8900-93756eaf1cfc.json",
+                                "68ed6f28c287c3dcdb3d27f958ad6ce3"
+                            ],
+                            "audio_features": {
+                                "data": {
+                                    "duration_seconds": ...,
+                                    "sample_rate": ...,
+                                    "num_channels": null
+                                }
+                            }
+                        },
+                        "allmusic#train#f9a0b2b2-...": {
+                            "data": [
+                                "acousticbrainz-mediaeval-train/f9/f9a0b2b2-fffa-4ff1-8cd2-e77258e1fb73.json",
+                                "<md5>"
+                            ],
+                            "audio_features": {
+                                "data": {
+                                    "duration_seconds": 199.507,
+                                    "sample_rate": 44100,
+                                    "num_channels": null
+                                }
+                            }
+                        }
+                        
+                    },
+                    "dataset_size_bytes": 2148737426
+                }
+
+        A helper function for fetching the relevant audio features from this dataset is included below. Since each feature-only dataset may package its data differently, this helper may require adaptation for your dataset.
+
+
+        .. literalinclude:: contributing_examples/compute_duration_from_features.py
+            :language: python
+        
+
+        Example usage inside your make_index.py loop:
+
+            .. code-block:: javascript
+
+                for file_path in sorted(glob.glob(features_dir)):
+                    file_id = Path(file_path).stem
+                    tracks[file_id] = {
+                        "data": (os.path.join(*file_path.split("/")[-2:]), md5(file_path)),
+                        "audio_features": {
+                            "data": compute_duration_from_features(file_path),
+                        },
+                    }        
 
 .. _create_module:
 
