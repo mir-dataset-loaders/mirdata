@@ -407,7 +407,7 @@ class Dataset(object):
         if self._multitrack_class is None:
             raise AttributeError("This dataset does not have multitracks")
 
-        return self._get_partitions(self.mtrack_ids, splits, seed)
+        return self._get_partitions(self.mtrack_ids, splits, seed, split_names)
 
     def cite(self):
         """

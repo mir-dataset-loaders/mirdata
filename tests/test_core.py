@@ -767,3 +767,12 @@ def test_dataset_splits():
 
     splits = test_dataset.get_mtrack_splits()
     assert set(splits.keys()) == set(["train", "validation", "test", "omitted"])
+
+    # random multitrack splits should honor custom split_names
+    splits = test_dataset.get_random_mtrack_splits(
+        [0.5, 0.5], split_names=["custom_train", "custom_test"]
+    )
+    assert set(splits.keys()) == set(["custom_train", "custom_test"])
+
+    splits = test_dataset.get_random_mtrack_splits([0.5, 0.5])
+    assert set(splits.keys()) == set([0, 1])
