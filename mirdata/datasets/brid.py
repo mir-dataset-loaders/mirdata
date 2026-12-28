@@ -37,6 +37,7 @@
 import os
 import csv
 import logging
+import random
 import librosa
 import numpy as np
 from typing import BinaryIO, Optional, TextIO, Tuple
@@ -216,3 +217,28 @@ class Dataset(core.Dataset):
             remotes=REMOTES,
             license_info=LICENSE_INFO,
         )
+
+    def choice_track(self, *, with_beats: bool = False) -> Track:
+        """Choose a random BRID track, optionally requiring beat annotations.
+
+        Args:
+            with_beats (bool): If True, only return tracks with usable beats.
+                By default, solo recordings are also eligible.
+
+        Returns:
+            Track: A randomly selected track.
+
+        Raises:
+            ValueError: If beats are required and no track has beat annotations.
+        """
+        if not with_beats:
+            return super().choice_track()
+
+        # Visit each candidate at most once without reordering cached track IDs.
+        candidates = self.track_ids.copy()
+        random.shuffle(candidates)
+        for track_id in candidates:
+            track = self.track(track_id)
+            if track.beats is not None:
+                return track
+        raise ValueError("No BRID tracks have beat annotations.")

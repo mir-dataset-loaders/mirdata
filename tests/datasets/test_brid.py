@@ -1,9 +1,43 @@
 import os
 import numpy as np
+import pytest
 from mirdata import annotations
 from mirdata.datasets import brid
 from tests.test_utils import run_track_tests
 import io
+
+
+def test_choice_track_with_beats(monkeypatch):
+    dataset = brid.Dataset("tests/resources/mir_datasets/brid", version="test")
+    tracks = dataset._index["tracks"]
+    tracks["solo"] = {
+        "audio": ("solo.wav", None),
+        "beats": (None, None),
+        "tempo": (None, None),
+    }
+
+    # Try the solo recording first in both cases.
+    monkeypatch.setattr("random.choice", lambda ids: ids[-1])
+    monkeypatch.setattr("random.shuffle", lambda ids: ids.reverse())
+    assert dataset.choice_track().beats is None
+    track = dataset.choice_track(with_beats=True)
+    assert track.track_id == "[0001] M4-01-SA"
+    assert track.beats.times.size > 0
+    assert dataset.track_ids == list(tracks)
+
+
+@pytest.mark.parametrize("contents", [None, "", "-1.0\t2\n"])
+def test_choice_track_without_usable_beats(tmp_path, contents):
+    dataset = brid.Dataset(str(tmp_path), version="test")
+    entry = dataset._index["tracks"]["[0001] M4-01-SA"]
+    if contents is None:
+        entry["beats"] = (None, None)
+    else:
+        entry["beats"] = ("example.beats", None)
+        (tmp_path / "example.beats").write_text(contents)
+
+    with pytest.raises(ValueError, match="beat annotations"):
+        dataset.choice_track(with_beats=True)
 
 
 def test_track():
