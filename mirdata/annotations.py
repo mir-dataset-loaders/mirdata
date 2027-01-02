@@ -950,10 +950,16 @@ class NoteData(Annotation):
             intervals[:, 1, np.newaxis], time_scale[:, np.newaxis]
         )
         max_idx = len(time_scale) - 1
+        # notes which start before and end after the time scale
+        covers_scale = (intervals[:, 0] < np.min(time_scale)) & (
+            intervals[:, 1] > np.max(time_scale)
+        )
         sparse_index = []
         confidences = []
-        for t0, t1, f, c in zip(time_index_0, time_index_1, freq_indexes, confidence):
-            if f == -1 or (t0 == -1 and t1 == -1):
+        for t0, t1, covers, f, c in zip(
+            time_index_0, time_index_1, covers_scale, freq_indexes, confidence
+        ):
+            if f == -1 or (t0 == -1 and t1 == -1 and not covers):
                 continue
 
             t_start = max([t0, 0])
