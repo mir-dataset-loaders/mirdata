@@ -397,7 +397,7 @@ class F0Data(Annotation):
         )
 
         return (
-            np.array(index),
+            np.array(index, dtype=int).reshape(-1, 2),
             convert_amplitude_units(voicing, self.voicing_unit, amplitude_unit),
         )
 
@@ -733,7 +733,7 @@ class MultiF0Data(Annotation):
             ]
         )
         return (
-            np.array(index),
+            np.array(index, dtype=int).reshape(-1, 2),
             convert_amplitude_units(confidence_out, conf_unit, amplitude_unit),
         )
 
@@ -944,7 +944,10 @@ class NoteData(Annotation):
                     continue
                 onset_index.append([t0, f])
                 confidences.append(c)
-            return np.array(onset_index), np.array(confidences)
+            return (
+                np.array(onset_index, dtype=int).reshape(-1, 2),
+                np.array(confidences),
+            )
 
         time_index_1 = closest_index(
             intervals[:, 1, np.newaxis], time_scale[:, np.newaxis]
@@ -962,7 +965,10 @@ class NoteData(Annotation):
             sparse_index.extend([[t, f] for t in range(t_start, t_end)])
             confidences.extend([c for _ in range(t_start, t_end)])
 
-        return np.array(sparse_index), np.array(confidences)
+        return (
+            np.array(sparse_index, dtype=int).reshape(-1, 2),
+            np.array(confidences),
+        )
 
     def to_matrix(
         self,
