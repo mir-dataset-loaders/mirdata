@@ -1111,3 +1111,16 @@ def test_validate_unit():
 
     with pytest.raises(ValueError):
         annotations.validate_unit(None, {"a": "asdf", "b": "asdfd"})
+
+
+def test_note_data_to_matrix_long_note():
+    time_scale = np.arange(3, 5, 0.5)
+    frequency_scale = np.array([100.0, 200.0, 400.0])
+    # active during the whole time scale, before it, after it, and at its start
+    intervals = np.array([[0.0, 10.0], [0.0, 2.0], [6.0, 8.0], [0.0, 3.5]])
+    pitches = np.array([100.0, 200.0, 200.0, 400.0])
+    note_data = annotations.NoteData(intervals, "s", pitches, "hz")
+
+    matrix = note_data.to_matrix(time_scale, "s", frequency_scale, "hz")
+    expected = np.array([[1, 0, 1], [1, 0, 1], [1, 0, 0], [1, 0, 0]])
+    assert np.array_equal(matrix, expected)
