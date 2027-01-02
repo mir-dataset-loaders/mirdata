@@ -1111,3 +1111,29 @@ def test_validate_unit():
 
     with pytest.raises(ValueError):
         annotations.validate_unit(None, {"a": "asdf", "b": "asdfd"})
+
+
+def test_to_matrix_empty():
+    time_scale = np.arange(0, 2, 0.5)
+    frequency_scale = np.array([100.0, 200.0, 400.0])
+    scales = (time_scale, "s", frequency_scale, "hz")
+
+    silence = np.zeros(4)
+    f0_data = annotations.F0Data(time_scale, "s", silence, "hz", silence, "binary")
+    multif0_data = annotations.MultiF0Data(
+        time_scale, "s", [[2000.0], [], [], []], "hz"
+    )
+    note_data = annotations.NoteData(
+        np.array([[5.0, 6.0]]), "s", np.array([200.0]), "hz"
+    )
+    for data in [f0_data, multif0_data, note_data]:
+        sparse_index, values = data.to_sparse_index(*scales)
+        assert sparse_index.shape == (0, 2)
+        assert values.shape == (0,)
+        assert np.array_equal(data.to_matrix(*scales), np.zeros((4, 3)))
+
+    sparse_index, values = note_data.to_sparse_index(*scales, onsets_only=True)
+    assert sparse_index.shape == (0, 2)
+    assert values.shape == (0,)
+    onsets = note_data.to_matrix(*scales, onsets_only=True)
+    assert np.array_equal(onsets, np.zeros((4, 3)))
